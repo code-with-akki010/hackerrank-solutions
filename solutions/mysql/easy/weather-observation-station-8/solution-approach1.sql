@@ -7,6 +7,12 @@
 -- Language    mysql
 -- Status      Accepted
 -- Submitted   2026-11-29, 03:34 a.m.
+-- Technique   regex-like-pattern-matching
+-- Time        O(N)
+-- Space       O(N)
+-- Insight     The query filters city names by checking if the first and last characters belong to the set of vowels using explicit pattern matching.
+-- Interview   Before: "How would you filter strings based on specific start and end characters?" After: "I used the LIKE operator with wildcard patterns to identify cities starting and ending with vowels. This approach runs in O(N) time, where N is the number of rows, ensuring unique results via DISTINCT."
+-- Pitfalls    (1) Failing to use DISTINCT results in duplicate city names if the table contains multiple entries for the same city.  (2) Omitting any of the 25 possible vowel combinations leads to incomplete result sets.  (3) Assuming case-insensitivity without verifying the database collation settings.
 -- ──────────────────────────────────────────────────
 
 SELECT DISTINCT CITY
